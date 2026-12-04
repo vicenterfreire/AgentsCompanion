@@ -14,6 +14,7 @@
 - Confirmar ADRs e documentação.
 - Criar estrutura mínima do repositório.
 - Definir comandos de desenvolvimento e testes.
+- Configurar CI no GitHub Actions e status check obrigatório na `main`.
 
 ## Fase 1 — Backend Core
 

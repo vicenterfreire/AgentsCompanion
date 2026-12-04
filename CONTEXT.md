@@ -4,9 +4,9 @@ Este arquivo é a fonte de verdade para o estado do trabalho. Atualize-o em cada
 
 ## Estado atual
 
-- **Project status:** domínio implementado; API, persistência, adaptadores e cliente ainda pendentes
-- **Current phase:** Phase 1 — Backend Core (domínio concluído)
-- **Current task:** nenhuma; TASK-002 concluída, aguardando aprovação para iniciar TASK-003
+- **Project status:** domínio implementado; CI e governança em preparação; API, persistência, adaptadores e cliente pendentes
+- **Current phase:** Phase 0 — Infraestrutura e governança (foco atual); Phase 1 aguarda a conclusão da TASK-010
+- **Current task:** TASK-010 — CI no GitHub Actions e status check obrigatório
 - **Last updated:** 2026-12-04
 - **Important:** não iniciar implementação de feature enquanto os documentos/ADRs necessários não estiverem aceitos.
 
@@ -25,16 +25,16 @@ Este arquivo é a fonte de verdade para o estado do trabalho. Atualize-o em cada
 | Android SDK usado pelo Flutter | `C:\Users\vyraf\AppData\Local\Android\Sdk`: platforms android-35/android-36, build-tools 36.0.0, platform-tools (adb 37.0.1). Sem cmdline-tools, emulador ou system images nesse diretório. |
 | Android SDK alternativo | `ANDROID_HOME=C:\Android` contém apenas `cmdline-tools/latest` (sdkmanager 22.0). |
 | Java | `JAVA_HOME` aponta para JDK 17.0.2 em `C:\Users\vyraf\Documents\Softwares\jdk-17.0.2`; o `java` do PATH é 1.8.0_503. |
-| Git | 2.51.1. O diretório **não é um repositório Git**; `user.name` e `user.email` globais já configurados. |
+| Git | 2.51.1. Repositório inicializado em 2026-12-04; branch principal `main`; remoto `origin` = `vicenterfreire/AgentsCompanion`; `user.name` e `user.email` globais configurados. |
 | Node/npm | Node 22.21.0; npm 11.18.0 (não exigidos pelo MVP). |
 | Dispositivos Flutter | Windows desktop e Edge web; nenhum dispositivo/emulador Android conectado. |
 | Rede local | Wi-Fi IPv4 `192.168.15.130/24`; perfil de rede do Windows marcado como **Public**. |
-| CLIs de agentes | `claude`, `codex`, `gemini` e `cursor` não encontrados; `gh` não encontrado; existe shim `copilot` do VS Code. |
+| CLIs de agentes | `claude`, `codex`, `gemini` e `cursor` não encontrados; existe shim `copilot` do VS Code. `gh` 2.106.1 instalado em `C:\Program Files\GitHub CLI` (fora do `PATH`), autenticado via `GH_TOKEN`. |
 | Espaço em disco | ~11,6 GB livres em `C:` (risco para builds Android/emulador). |
 
 ## Divergências, riscos e lacunas (TASK-001)
 
-1. **Git não inicializado.** O fluxo obrigatório do `RECIPE.md` (branch por tarefa, commits semânticos) não pode começar sem inicializar o repositório e definir a branch principal. Nenhum commit foi criado nesta tarefa.
+1. **Git inicializado.** Resolvido em 2026-12-04: repositório inicializado, baseline `0184812`, `main` com PR obrigatório e bypass de admin. Status check obrigatório entra na TASK-010.
 2. **Python 3.14 é o interpretador padrão.** Há risco de incompatibilidade de dependências do ecossistema FastAPI/testes. O Python 3.13.5 também está instalado e é a opção mais conservadora; a escolha precisa ser registrada antes de criar o ambiente virtual.
 3. **Toolchain Android incompleto no SDK usado pelo Flutter.** `flutter doctor` reporta cmdline-tools ausente, licenças desconhecidas, nenhum emulador/dispositivo e nenhum system image. O SDK alternativo em `C:\Android` tem cmdline-tools, mas não está sendo usado pelo Flutter. Deixou de bloquear o MVP após ADR-0007; é pré-requisito da TASK-009.
 4. **Android e iOS no mesmo MVP, mas build iOS exige macOS.** Resolvido por ADR-0007: o MVP usa Flutter Web; Android fica para a Fase 6 (pós-MVP) e iOS não está no roadmap inicial.
@@ -54,6 +54,8 @@ Este arquivo é a fonte de verdade para o estado do trabalho. Atualize-o em cada
 - Ambiente e dependências gerenciados com `uv`.
 - Cliente web Flutter como MVP, antes do aplicativo Android (ADR-0007).
 - Decomposição da TASK-002 aprovada.
+- CI no GitHub Actions com status check obrigatório `Backend tests` (ADR-0008).
+- Proteção mínima da `main`: PR obrigatório, sem force-push/exclusão, conversas resolvidas; admin pode contornar.
 
 ## Decisões que ainda precisam de aprovação
 
@@ -198,6 +200,21 @@ Este arquivo é a fonte de verdade para o estado do trabalho. Atualize-o em cada
   - [ ] Reconexão e sincronização.
 - Next steps: iniciar somente após estabilização do MVP web.
 - Notes: não iniciar antes da Fase 6; push externo fora do MVP.
+
+### TASK-010: Configurar CI e status check obrigatório
+- Feature: [Continuous Integration](docs/features/continuous-integration.md)
+- Status: in-progress
+- Context: repositório público no GitHub; `main` com PR obrigatório; backend testado com `uv` e `pytest`; ADR-0008 aceito; `gh` autenticado com permissão de admin.
+- Problem solved: impedir merge de mudanças que quebrem os testes, com evidência objetiva e reproduzível.
+- Architecture design: GitHub Actions em `.github/workflows/backend-ci.yml`; job `Backend tests`; detalhes em ADR-0008 e no feature doc.
+- Acceptance criteria:
+  - [ ] Workflow executa em pull request e push para `main`.
+  - [ ] Dependências vêm de `uv.lock` e lock desatualizado falha.
+  - [ ] `uv run pytest` passa no CI.
+  - [ ] Check `Backend tests` é obrigatório na `main`.
+  - [ ] Documentação atualizada.
+- Next steps: abrir PR, validar o check e aplicar `required_status_checks` na proteção da `main`.
+- Notes: runner Linux; Windows continua validado localmente; admin pode contornar a proteção até revisão futura; renomear o job exige atualizar a regra de proteção.
 
 ## Handoff
 
