@@ -72,6 +72,16 @@ uv run pytest
 
 O check `Backend tests` é obrigatório na `main`. Consulte `docs/decisions/ADR-0008-github-actions-ci.md`.
 
+### Custo e governança
+
+O projeto opera no **GitHub Free com orçamento de US$ 0,00**. O repositório é público e usa apenas runners padrão do GitHub, Dependabot e recursos gratuitos de proteção de branch. Runners maiores, ações pagas, apps pagos e planos pagos exigem ADR e aprovação explícita.
+
+- Política reutilizável e agnóstica de linguagem: seção 11 de `RECIPE.md`.
+- Decisão registrada: `docs/decisions/ADR-0009-github-free-plan-zero-cost.md`.
+- Templates de PR e issue: `.github/`.
+- Atualizações de dependências: `.github/dependabot.yml`.
+- Vulnerabilidades: `SECURITY.md` (relato privado, não em issue pública).
+
 ## Documentação
 
 - `requirements.md`: requisitos funcionais e não funcionais.
@@ -81,9 +91,11 @@ O check `Backend tests` é obrigatório na `main`. Consulte `docs/decisions/ADR-
 - `docs/architecture.md`: visão arquitetural.
 - `docs/api-contract.md`: contrato inicial da API.
 - `docs/security.md`: requisitos de segurança.
-- `docs/features/`: especificações de funcionalidades (core server, CI, cliente web MVP e Android pós-MVP).
+- `docs/features/`: especificações de funcionalidades (core server, CI, governança, cliente web MVP e Android pós-MVP).
 - `docs/integrations/`: avaliação e contrato das integrações.
 - `docs/decisions/`: decisões arquiteturais.
+- `SECURITY.md`: política de relato de vulnerabilidades.
+- `.github/`: templates de PR/issue e configuração do Dependabot.
 
 ## Princípio de segurança
 

@@ -2,7 +2,7 @@
 
 Atualize este arquivo sempre que adicionar, mover, renomear ou remover arquivos de código. Consulte-o antes de pesquisar o código.
 
-> **Status após TASK-010 (2026-12-04):** domínio implementado e coberto por testes; CI do backend ativa com check obrigatório; API, persistência, adaptadores e cliente ainda não existem. Linhas marcadas como "Planejado" não devem ser tratadas como código existente.
+> **Status após TASK-011 (2026-12-04):** domínio implementado e coberto por testes; CI do backend ativa com check obrigatório; governança do repositório em configuração; API, persistência, adaptadores e cliente ainda não existem. Linhas marcadas como "Planejado" não devem ser tratadas como código existente.
 
 ## Backend implementado
 
@@ -28,6 +28,10 @@ Atualize este arquivo sempre que adicionar, mover, renomear ou remover arquivos 
 | Module | Path | Purpose | Key symbols | Status |
 |---|---|---|---|---|
 | Backend CI | `.github/workflows/backend-ci.yml` | Workflow GitHub Actions: instala dependências travadas e executa pytest | job `Backend tests` | Implementado |
+| PR template | `.github/pull_request_template.md` | Checklist de PR, incluindo documentação, testes, segredos e custo | — | Implementado |
+| Issue forms | `.github/ISSUE_TEMPLATE/` | Formulários de bug e feature request | `bug_report.yml`, `feature_request.yml`, `config.yml` | Implementado |
+| Dependabot | `.github/dependabot.yml` | Atualizações semanais para GitHub Actions e `uv` | `github-actions`, `uv` | Implementado |
+| Security policy | `SECURITY.md` | Canal privado para relatar vulnerabilidades | — | Implementado |
 
 ## Planejado
 
@@ -51,6 +55,6 @@ Atualize este arquivo sempre que adicionar, mover, renomear ou remover arquivos 
 | Arquitetura | `docs/architecture.md` | Componentes, dependências e fluxo de aprovação. |
 | Contrato da API | `docs/api-contract.md` | Endpoints REST, WebSocket e semântica de erros. |
 | Segurança | `docs/security.md` | Modelo de ameaças, pareamento, autenticação e integridade. |
-| Features | `docs/features/` | Core Server, CI, integrações, cliente web MVP e mobile pós-MVP. |
+| Features | `docs/features/` | Core Server, CI, governança, integrações, cliente web MVP e mobile pós-MVP. |
 | Integrações | `docs/integrations/` | Estratégia e pesquisa de cada agente. |
-| ADRs | `docs/decisions/` | Decisões arquiteturais aceitas (0001–0008). |
+| ADRs | `docs/decisions/` | Decisões arquiteturais aceitas (0001–0009). |

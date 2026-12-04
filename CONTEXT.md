@@ -4,9 +4,9 @@ Este arquivo é a fonte de verdade para o estado do trabalho. Atualize-o em cada
 
 ## Estado atual
 
-- **Project status:** domínio implementado; CI ativa com check obrigatório; API, persistência, adaptadores e cliente pendentes
-- **Current phase:** Phase 0 — Infraestrutura e governança (escopo atual concluído); Phase 1 aguarda a TASK-003
-- **Current task:** nenhuma; TASK-010 concluída, aguardando revisão do usuário antes de retomar as implementações
+- **Project status:** domínio implementado; CI ativa; governança do repositório em configuração; API, persistência, adaptadores e cliente pendentes
+- **Current phase:** Phase 0 — Infraestrutura e governança (TASK-011 em andamento); Phase 1 aguarda a TASK-003
+- **Current task:** TASK-011 — templates, Dependabot e política de custo zero
 - **Last updated:** 2026-12-04
 - **Important:** não iniciar implementação de feature enquanto os documentos/ADRs necessários não estiverem aceitos.
 
@@ -46,6 +46,7 @@ Este arquivo é a fonte de verdade para o estado do trabalho. Atualize-o em cada
 10. **Integrações ainda são pesquisa.** Nenhuma CLI de agente está instalada e nenhum contrato foi validado; não há suporte a aprovação comprovado. Isso está alinhado com o planejado, mas a TASK-005 depende de instalar/fixar uma versão do Claude Code.
 11. **Sem código, testes ou arquivos de dependência.** No momento da inspeção (TASK-001), o repositório continha apenas 25 arquivos Markdown. A estrutura em `CODE_INDEX.md` é planejada, não implementada.
 12. **Espaço em disco baixo para Android.** ~11,6 GB livres podem ser insuficientes para SDK, emulador e builds; monitorar antes da Fase 6 (Android).
+13. **Checks de terceiros.** O PR mostra um check do GitGuardian que não foi configurado por este projeto e não é obrigatório. Antes de depender de qualquer app de terceiros, confirmar o free tier e registrar a decisão (ADR-0009).
 
 ## Decisões aprovadas (2026-12-04)
 
@@ -56,6 +57,7 @@ Este arquivo é a fonte de verdade para o estado do trabalho. Atualize-o em cada
 - Decomposição da TASK-002 aprovada.
 - CI no GitHub Actions com status check obrigatório `Backend tests` (ADR-0008).
 - Proteção mínima da `main`: PR obrigatório, sem force-push/exclusão, conversas resolvidas; admin pode contornar.
+- Plano GitHub Free com orçamento de custo zero como restrição permanente e política agnóstica de linguagem no `RECIPE.md` (ADR-0009).
 
 ## Decisões que ainda precisam de aprovação
 
@@ -215,6 +217,22 @@ Este arquivo é a fonte de verdade para o estado do trabalho. Atualize-o em cada
   - [x] Documentação atualizada.
 - Next steps: concluída. Aguardar revisão do usuário; a próxima implementação continua sendo a TASK-003, precedida de ADR do SQLite.
 - Notes: evidências — PR #1 mergeado em `b4fd198`; run `47426248659` (PR) e `47426372827` (push em `main`) com sucesso; probe PR #2 (run `47426505252`) falhou e ficou `mergeStateStatus=BLOCKED`, fechado sem merge. Proteção da `main`: PR obrigatório, check `Backend tests` obrigatório com `strict=true`, sem force-push/exclusão, conversas resolvidas; `enforce_admins=false` permite bypass de admin. Runner Linux; Windows continua validado localmente; renomear o job exige atualizar a regra de proteção.
+
+### TASK-011: Governança do repositório e política de custo zero
+- Feature: [Repository Governance](docs/features/repository-governance.md)
+- Status: in-progress
+- Context: CI ativa; repositório público no GitHub Free; `gh` com permissão de admin; ADR-0009 aceito; usuário exige custo zero.
+- Problem solved: padronizar contribuições, automatizar dependências e impedir custos involuntários de infraestrutura.
+- Architecture design: templates em `.github/`, Dependabot semanal e política agnóstica de linguagem na seção 11 do `RECIPE.md`; detalhes no feature doc e na ADR-0009.
+- Acceptance criteria:
+  - [ ] PR template e issue forms criados.
+  - [ ] Dependabot para GitHub Actions e `uv` configurado.
+  - [ ] Alertas e atualizações de segurança do Dependabot habilitados, ou limitação documentada.
+  - [ ] Política de custo zero documentada de forma agnóstica no `RECIPE.md`.
+  - [ ] ADR-0009 e feature doc aceitos.
+  - [ ] YAML validado e CI verde.
+- Next steps: validar YAML, abrir PR, habilitar configurações via API e mergear com CI verde.
+- Notes: nenhum runner pago, ação paga ou app pago será adicionado. O check GitGuardian não é obrigatório e não deve ser tratado como dependência do projeto.
 
 ## Handoff
 

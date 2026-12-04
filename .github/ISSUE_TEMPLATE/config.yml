@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Regras do projeto
+    url: https://github.com/vicenterfreire/AgentsCompanion/blob/main/RECIPE.md
+    about: Leia as regras obrigatórias antes de abrir uma issue.
+  - name: Política de segurança
+    url: https://github.com/vicenterfreire/AgentsCompanion/security/policy
+    about: Não abra issues públicas para vulnerabilidades.

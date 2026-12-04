@@ -15,6 +15,7 @@
 - Criar estrutura mínima do repositório.
 - Definir comandos de desenvolvimento e testes.
 - Configurar CI no GitHub Actions e status check obrigatório na `main`.
+- Adicionar templates de PR/issue, Dependabot e política de custo zero no `RECIPE.md`.
 
 ## Fase 1 — Backend Core
 

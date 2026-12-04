@@ -1,0 +1,49 @@
+name: Feature request
+description: Proponha uma melhoria ou nova funcionalidade
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problema ou necessidade
+      description: Qual problema esta mudança resolve?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposta
+      description: Descreva a solução desejada e o impacto esperado.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternativas consideradas
+    validations:
+      required: false
+
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Escopo
+      options:
+        - MVP
+        - Pós-MVP
+        - Infraestrutura
+        - Documentação
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmações
+      options:
+        - label: Consultei `RECIPE.md`, `CONTEXT.md` e issues existentes.
+          required: true
+        - label: A proposta permanece no plano gratuito do GitHub e não exige serviço pago.
+          required: true

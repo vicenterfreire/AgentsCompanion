@@ -12,6 +12,8 @@
 - Never skip documentation. If code changes, docs change in the same task.
 - **Architecture decisions must be proposed to and approved by the user before
   implementation.** Do not silently pick an architecture.
+- **Operate within the GitHub Free plan at zero cost** unless an approved ADR
+  explicitly authorizes paid infrastructure (see §11).
 
 ---
 
@@ -135,7 +137,73 @@ incomplete and must not be started.
 - Branch names: `feature/<slug>`, `bugfix/<slug>`, `hotfix/<slug>`,
   `docs/<slug>`, `test/<slug>`, `chore/<slug>`.
 - One branch per task/feature; open a PR/review into `main`; merge only after
-  approval.
+  approval and after all required checks pass.
+
+---
+
+## 11. GitHub Free Plan and Zero-Cost Infrastructure (Language-Agnostic)
+
+This section is mandatory for this project and for any project that reuses this
+recipe. It must remain independent of programming language, framework and
+package manager.
+
+### 11.1 Hard constraints
+
+- Treat the **GitHub Free plan and a zero-cost budget** as hard project
+  constraints unless the user approves a different tier in a new ADR.
+- Prefer a **public repository**: standard GitHub-hosted runners, Dependabot,
+  issue/PR templates, branch protection and public-repository security features
+  are available without payment.
+- If a private repository is unavoidable, stay within the included Free-plan
+  compute and storage, document the reduced feature set, and re-evaluate before
+  adding CI.
+- Never add, without an ADR that states cost and operational impact:
+  - larger runners (billed even for public repositories);
+  - paid marketplace actions, paid add-ons or paid third-party GitHub Apps;
+  - self-hosted runners (no GitHub fee, but real hardware and maintenance cost);
+  - GitHub Team/Enterprise or paid security features.
+- Do not require a third-party check or app for merge unless its free tier is
+  confirmed and the user approves it.
+
+### 11.2 Allowed free-tier capabilities
+
+- Standard GitHub-hosted runners (`ubuntu-latest`, `windows-latest`,
+  `macos-latest`) on public repositories.
+- Dependabot version updates and security updates.
+- Issue forms, pull-request templates, `SECURITY.md` and `CODEOWNERS`.
+- Branch protection or rulesets, required status checks and conversation
+  resolution for public repositories.
+- Public-repository code scanning and secret scanning features where available.
+
+### 11.3 Cost review for new infrastructure
+
+Every new workflow, action, integration or GitHub App must declare in its pull
+request:
+
+- plan tier (default: GitHub Free);
+- repository visibility (public/private);
+- runner type (standard GitHub-hosted by default);
+- storage, cache and artifact impact;
+- third-party pricing, if any;
+- expected monthly cost (default: US$ 0.00).
+
+If any answer implies payment, **stop and ask the user** before proceeding.
+
+### 11.4 Cheap-by-default automation
+
+- Pin action versions; prefer immutable references where practical.
+- Use least-privilege `permissions`.
+- Cancel superseded runs with `concurrency`.
+- Cache dependencies and set `timeout-minutes`.
+- Avoid high-frequency schedules; weekly is the default for dependency updates.
+- Keep language-specific pipelines isolated per component (for example
+  `backend/`, `client/`) and keep shared governance rules in this file.
+
+### 11.5 Review triggers
+
+Re-evaluate costs in a new ADR when repository visibility changes, plan limits
+or pricing change, a paid feature becomes necessary, or a third-party app
+changes its free-tier terms.
 
 ---
 
