@@ -32,4 +32,4 @@ For each integration record:
 
 ## Non-negotiable rule
 
-Do not use terminal text scraping or UI automation as the authoritative approval mechanism when a supported API/hook exists. Do not claim approval support until the native tool is proven to remain blocked and then execute or deny according to the mobile decision.
+Do not use terminal text scraping or UI automation as the authoritative approval mechanism when a supported API/hook exists. Do not claim approval support until the native tool is proven to remain blocked and then execute or deny according to the human decision delivered by the client.

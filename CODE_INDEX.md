@@ -14,8 +14,8 @@ Atualize este arquivo sempre que adicionar, mover, renomear ou remover arquivos 
 | Application | `backend/src/agent_monitor/application/` | Casos de uso | A definir | Planejado |
 | Infrastructure | `backend/src/agent_monitor/infrastructure/` | Persistência e adaptadores | A definir | Planejado |
 | API | `backend/src/agent_monitor/api/` | REST e WebSocket | A definir | Planejado |
-| Mobile | `mobile/lib/` | Aplicativo Flutter | A definir | Planejado |
-| Tests | `backend/tests/`, `mobile/test/` | Testes automatizados | A definir | Planejado |
+| Client | `client/lib/` | Cliente Flutter Web (MVP); alvo Android pós-MVP | A definir | Planejado |
+| Tests | `backend/tests/`, `client/test/` | Testes automatizados | A definir | Planejado |
 
 Nenhum caminho acima deve ser considerado implementado até existir no repositório.
 
@@ -31,6 +31,6 @@ Nenhum caminho acima deve ser considerado implementado até existir no repositó
 | Arquitetura | `docs/architecture.md` | Componentes, dependências e fluxo de aprovação. |
 | Contrato da API | `docs/api-contract.md` | Endpoints REST, WebSocket e semântica de erros. |
 | Segurança | `docs/security.md` | Modelo de ameaças, pareamento, autenticação e integridade. |
-| Features | `docs/features/` | Especificações de Core Server, integrações e mobile. |
+| Features | `docs/features/` | Especificações de Core Server, integrações, cliente web MVP e mobile pós-MVP. |
 | Integrações | `docs/integrations/` | Estratégia e pesquisa de cada agente. |
-| ADRs | `docs/decisions/` | Decisões arquiteturais aceitas (0001–0006). |
+| ADRs | `docs/decisions/` | Decisões arquiteturais aceitas (0001–0007). |

@@ -3,17 +3,17 @@
 - **Status:** Baseline aprovada para planejamento; detalhes de integração sujeitos a validação.
 - **Produto:** Agent Monitor
 - **Versão:** 0.1
-- **Plataforma inicial:** Windows 11 + Android/iOS na mesma rede Wi-Fi
+- **Plataforma inicial:** Windows 11 + cliente web na mesma rede Wi-Fi; aplicativo Android previsto para depois do MVP (ADR-0007)
 
 ## 1. Visão do produto
 
-O Agent Monitor é um gateway local de monitoramento e aprovação. Ele recebe eventos de adaptadores associados a agentes de IA, mantém o estado conhecido das sessões e encaminha solicitações de autorização para um aplicativo Flutter.
+O Agent Monitor é um gateway local de monitoramento e aprovação. Ele recebe eventos de adaptadores associados a agentes de IA, mantém o estado conhecido das sessões e encaminha solicitações de autorização para um cliente web Flutter (MVP) e, posteriormente, para um aplicativo Android que reutiliza o mesmo código Flutter quando viável.
 
 O sistema não executa agentes, não interpreta comandos com LLM e não concede autorização automaticamente.
 
 ## 2. Usuários e cenário principal
 
-Um desenvolvedor executa um ou mais agentes no PC. Quando um agente solicita uma operação que exige permissão, o adaptador envia a solicitação ao Agent Monitor. O aplicativo mobile recebe a atualização e permite que o usuário aprove ou rejeite. O adaptador entrega a decisão ao mecanismo original do agente.
+Um desenvolvedor executa um ou mais agentes no PC. Quando um agente solicita uma operação que exige permissão, o adaptador envia a solicitação ao Agent Monitor. O cliente web recebe a atualização e permite que o usuário aprove ou rejeite. O adaptador entrega a decisão ao mecanismo original do agente.
 
 ## 3. Escopo
 
@@ -22,7 +22,7 @@ Um desenvolvedor executa um ou mais agentes no PC. Quando um agente solicita uma
 - Backend local em Python/FastAPI.
 - Persistência SQLite.
 - API REST e WebSocket.
-- Pareamento e autenticação de um dispositivo mobile.
+- Pareamento e autenticação do cliente web.
 - Registro de agentes e sessões.
 - Registro de eventos e último estado conhecido.
 - Solicitações de aprovação pendentes.
@@ -37,7 +37,7 @@ Um desenvolvedor executa um ou mais agentes no PC. Quando um agente solicita uma
 
 - Acesso pela internet ou VPN.
 - Push notification via FCM/APNs.
-- Aplicativo web.
+- Aplicativo Android/iOS nativo dentro do MVP (o Android é pós-MVP; iOS não está no roadmap inicial).
 - Gerenciamento de processos, pausa/retomada ou encerramento de agentes.
 - Execução remota de comandos.
 - Chat com agentes.
@@ -68,7 +68,7 @@ Não generalizar capacidades entre CLI, IDE, extensões e aplicativos de uma mes
 | FR-004 | Registrar eventos de atividade | Must |
 | FR-005 | Receber solicitação de aprovação | Must |
 | FR-006 | Persistir solicitação antes de notificar clientes | Must |
-| FR-007 | Notificar mobile via WebSocket | Must |
+| FR-007 | Notificar cliente web via WebSocket | Must |
 | FR-008 | Consultar solicitações pendentes via REST | Must |
 | FR-009 | Exibir detalhes suficientes para decisão | Must |
 | FR-010 | Aprovar uma solicitação pendente | Must |
@@ -77,7 +77,7 @@ Não generalizar capacidades entre CLI, IDE, extensões e aplicativos de uma mes
 | FR-013 | Expirar solicitações após prazo configurado | Must |
 | FR-014 | Impedir decisões duplicadas ou conflitantes | Must |
 | FR-015 | Recuperar dados persistidos após reinício | Must |
-| FR-016 | Autenticar dispositivo mobile pareado | Must |
+| FR-016 | Autenticar cliente web pareado | Must |
 | FR-017 | Reconectar WebSocket e sincronizar estado | Must |
 | FR-018 | Exibir estado de conexão e frescor dos dados | Must |
 | FR-019 | Consultar histórico de eventos e decisões | Must |
@@ -100,7 +100,7 @@ Não generalizar capacidades entre CLI, IDE, extensões e aplicativos de uma mes
 | NFR-009 | Não expor o servidor à internet por padrão |
 | NFR-010 | Nenhuma aprovação automática em erro, timeout ou estado ambíguo |
 | NFR-011 | Logs sem tokens, segredos ou conteúdo sensível desnecessário |
-| NFR-012 | Interface mobile informa quando os dados estão desatualizados |
+| NFR-012 | Interface web informa quando os dados estão desatualizados |
 
 ## 7. Regras de negócio de aprovação
 
@@ -134,13 +134,13 @@ O estado de entrega da decisão deve ser modelado separadamente, por exemplo: `n
 ## 9. Critérios de aceite do MVP
 
 - [ ] Backend inicia localmente e persiste dados em SQLite.
-- [ ] Dispositivo mobile pode ser pareado com autenticação.
-- [ ] Sessões e eventos são apresentados no mobile.
-- [ ] Uma solicitação real do Claude Code chega ao mobile.
+- [ ] Cliente web pode ser pareado com autenticação.
+- [ ] Sessões e eventos são apresentados no cliente web.
+- [ ] Uma solicitação real do Claude Code chega ao cliente web.
 - [ ] Aprovação permite a operação original por meio do hook oficial.
 - [ ] Rejeição impede a operação original.
 - [ ] Timeout não aprova a operação.
-- [ ] Desconexão do mobile não perde a solicitação persistida.
+- [ ] Desconexão do cliente web não perde a solicitação persistida.
 - [ ] Decisões duplicadas não produzem efeitos duplicados.
 - [ ] Reinício do servidor não transforma pendência em aprovação.
 - [ ] Histórico permanece disponível após reinício.

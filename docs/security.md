@@ -18,7 +18,7 @@ The server can influence whether an AI agent is allowed to execute an operation.
 - Pairing must require a short-lived, single-use code or equivalent out-of-band confirmation.
 - Pairing must be initiated/confirmed locally on the PC.
 - Issue a revocable device token with sufficient entropy.
-- Store the token using the platform secure-storage facility on mobile.
+- Store the token using a platform-appropriate secure mechanism. On Android, use the platform secure-storage facility. In browsers, prefer an HttpOnly/SameSite cookie or a short-lived in-memory token; do not keep long-lived tokens in `localStorage` by default.
 - Do not put long-lived tokens in URLs or logs.
 - Authenticate REST and WebSocket connections.
 - Rate-limit failed pairing/authentication attempts.
@@ -33,7 +33,7 @@ The server can influence whether an AI agent is allowed to execute an operation.
 - Reject expired/cancelled requests.
 - Never convert timeout, error, missing response or disconnect into approval.
 - Separate decision state from delivery state.
-- Do not accept arbitrary shell commands or free-form execution instructions from the mobile app.
+- Do not accept arbitrary shell commands or free-form execution instructions from the client.
 
 ## 5. Data minimization
 
@@ -48,7 +48,7 @@ The server can influence whether an AI agent is allowed to execute an operation.
 - If backend is unavailable, adapter must fail closed where the underlying integration supports it.
 - If adapter cannot deliver a recorded decision, surface `delivery_failed`; do not claim the agent received it.
 - If server restarts, reconcile pending requests with the adapter where possible; otherwise expire/cancel safely.
-- Never report an operation as approved merely because the mobile client sent a request.
+- Never report an operation as approved merely because the client sent a request.
 
 ## 7. Security acceptance tests
 

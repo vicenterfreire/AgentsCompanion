@@ -64,7 +64,7 @@ sequenceDiagram
     participant Tool as Agent Tool
     participant Adapter
     participant Core
-    participant Human as Mobile User
+    participant Human as Client User
     Tool->>Adapter: permission request
     Adapter->>Core: normalized approval request
     Core->>Human: pending approval

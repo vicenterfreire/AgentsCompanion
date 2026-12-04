@@ -6,7 +6,7 @@ Implement the local backend that owns agent/session state, approval lifecycle, p
 
 ## 2. User value / problem solved
 
-The mobile client needs one reliable local source of truth for agent activity and human approval decisions.
+The web client (MVP) and the future Android client need one reliable local source of truth for agent activity and human approval decisions.
 
 ## 3. Scope
 
@@ -21,7 +21,7 @@ The mobile client needs one reliable local source of truth for agent activity an
 
 ### Out
 - Real agent integrations in this feature.
-- Mobile UI.
+- Client UI (web MVP; Android post-MVP).
 - Cloud services or message brokers.
 - Arbitrary process control.
 

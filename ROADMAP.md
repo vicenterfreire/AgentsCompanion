@@ -34,15 +34,18 @@
 - Validar timeout, cancelamento e indisponibilidade.
 - Registrar evidências e limitações.
 
-## Fase 3 — Aplicativo Flutter
+## Fase 3 — Cliente Web (MVP)
 
-- Pareamento e configuração do endereço do servidor.
+- Decidir autenticação/token no navegador.
+- Configuração do endereço do servidor.
+- Pareamento e autenticação.
 - Dashboard.
 - Lista e detalhes de sessões.
 - Caixa de entrada de aprovações.
 - Decisão e confirmação.
-- Reconexão e sincronização.
+- Reconexão e sincronização via REST.
 - Histórico.
+- Build Flutter Web e testes locais com Edge.
 
 ## Fase 4 — Integrações adicionais
 
@@ -57,6 +60,13 @@ Ordem inicial sugerida: Codex, Gemini CLI, GitHub Copilot e Cursor. A ordem pode
 - Inicialização em background no Windows, se aprovada em ADR.
 - Documentação de instalação e uso.
 
+## Fase 6 — Aplicativo Android (pós-MVP)
+
+- Completar toolchain Android, licenças, emulador/dispositivo.
+- Reutilizar o cliente Flutter do MVP web.
+- Ajustar armazenamento seguro de token e ciclo de vida mobile.
+- Validar o fluxo de aprovação no Android.
+
 ## Fora do roadmap do MVP
 
-Acesso remoto, VPN integrada, push notifications externas, multiusuário, multi-host, web dashboard, automações de aprovação e gerenciamento de processos.
+Acesso remoto, VPN integrada, push notifications externas, multiusuário, multi-host, automações de aprovação e gerenciamento de processos.

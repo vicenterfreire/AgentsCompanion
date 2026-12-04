@@ -15,7 +15,7 @@ O sistema precisa integrar ferramentas heterogêneas, acompanhar sessões e enca
 - **Application:** casos de uso e orquestração.
 - **Infrastructure:** SQLite, relógio, identificadores e implementações técnicas.
 - **API:** REST e WebSocket autenticados.
-- **Mobile:** cliente Flutter; não é fonte de verdade.
+- **Web Client:** cliente Flutter Web do MVP; não é fonte de verdade. O cliente Android é pós-MVP e reutiliza o mesmo código Flutter quando viável (ADR-0007).
 
 ## 3. Dependências
 
@@ -29,14 +29,14 @@ sequenceDiagram
     participant Adapter
     participant Core
     participant DB
-    participant Mobile
+    participant Client as Web Client
 
     Agent->>Adapter: solicita operação
     Adapter->>Core: criar solicitação
     Core->>DB: persistir pending
     Core-->>Adapter: identificador + resultado de espera
-    Core->>Mobile: approval.created
-    Mobile->>Core: decisão REST
+    Core->>Client: approval.created
+    Client->>Core: decisão REST
     Core->>DB: transação de decisão
     Core-->>Adapter: decisão disponível
     Adapter->>Agent: resposta no protocolo original
@@ -61,7 +61,7 @@ Não inferir `completed` apenas por ausência de eventos. Ausência de heartbeat
 - SQLite local.
 - Sem broker.
 - Sem serviços cloud.
-- Sem execução de comandos pelo mobile.
+- Sem execução de comandos pelo cliente web.
 - Sem aprovação automática.
 
 ## 7. Diagramas
@@ -83,7 +83,7 @@ flowchart TB
       INF[Infrastructure]
       DB[(SQLite)]
     end
-    MOBILE[Flutter Mobile]
+    WEB[Flutter Web MVP]
     A1 --> APP
     A2 --> APP
     A3 --> APP
@@ -94,6 +94,6 @@ flowchart TB
     APP --> DOM
     APP --> INF
     INF --> DB
-    WS <--> MOBILE
-    MOBILE --> API
+    WS <--> WEB
+    WEB --> API
 ```
