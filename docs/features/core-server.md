@@ -1,5 +1,7 @@
 # Feature: Core Server
 
+- **Status:** domínio implementado e testado (TASK-002); persistência, API e WebSocket pendentes.
+
 ## 1. Overview
 
 Implement the local backend that owns agent/session state, approval lifecycle, persistence and client communication.

@@ -4,9 +4,9 @@ Este arquivo é a fonte de verdade para o estado do trabalho. Atualize-o em cada
 
 ## Estado atual
 
-- **Project status:** planning — ambiente inspecionado; nenhum código de feature implementado
-- **Current phase:** Phase 0 — Bootstrap e validação
-- **Current task:** nenhuma; TASK-001 concluída, aguardando aprovação para iniciar TASK-002
+- **Project status:** domínio implementado; API, persistência, adaptadores e cliente ainda pendentes
+- **Current phase:** Phase 1 — Backend Core (domínio concluído)
+- **Current task:** nenhuma; TASK-002 concluída, aguardando aprovação para iniciar TASK-003
 - **Last updated:** 2026-12-04
 - **Important:** não iniciar implementação de feature enquanto os documentos/ADRs necessários não estiverem aceitos.
 
@@ -41,7 +41,7 @@ Este arquivo é a fonte de verdade para o estado do trabalho. Atualize-o em cada
 5. **Firewall/rede.** O perfil Wi-Fi está como `Public`, o que tende a bloquear conexões de entrada. O requisito de firewall do `docs/security.md` precisa ser detalhado e validado antes do teste com o cliente web em outro dispositivo da rede.
 6. **Contrato da API incompleto para o MVP.** Faltam endpoints/contratos de pareamento e revogação de dispositivo, histórico/auditoria de decisões, evento de mudança de estado de entrega (`delivery_*`) e mecanismo de reconciliação de pendências após reinício. Resolver antes da TASK-004.
 7. **Estratégia de acesso ao SQLite não decidida.** O ADR-0002 exige avaliar ORM/migração antes de adotar. É necessário ADR ou decisão documentada antes da TASK-003.
-8. **Ambiguidade de status em `docs/architecture.md`.** O texto "Baseline proposta/aprovada" não é inequívoco; os ADRs estão como `Accepted`. Recomenda-se fixar o status como aceito/atual em tarefa documental futura.
+8. **Status da arquitetura.** Resolvido: `docs/architecture.md` agora declara status "Aceita para o MVP" e remete decisões novas a ADR.
 9. **Health check e autenticação.** O contrato diz que autenticação é obrigatória em todos os endpoints, exceto pareamento; `/health` não tem exceção explícita. Definir se health será autenticado ou isento.
 10. **Integrações ainda são pesquisa.** Nenhuma CLI de agente está instalada e nenhum contrato foi validado; não há suporte a aprovação comprovado. Isso está alinhado com o planejado, mas a TASK-005 depende de instalar/fixar uma versão do Claude Code.
 11. **Sem código, testes ou arquivos de dependência.** No momento da inspeção (TASK-001), o repositório continha apenas 25 arquivos Markdown. A estrutura em `CODE_INDEX.md` é planejada, não implementada.
@@ -81,31 +81,37 @@ Este arquivo é a fonte de verdade para o estado do trabalho. Atualize-o em cada
 
 ### TASK-002: Implementar domínio e testes do ciclo de aprovação
 - Feature: [Core Server](docs/features/core-server.md)
-- Status: pending
-- Context: iniciar somente após TASK-001 e confirmação dos ADRs relevantes.
+- Status: done
+- Context: TASK-001 concluída; ADR-0001, ADR-0004 e ADR-0005 aceitos; Python 3.13.5 e `uv` aprovados.
 - Problem solved: estabelecer regras de negócio confiáveis e independentes de FastAPI/SQLite.
 - Architecture design: domínio e casos de uso descritos em `docs/architecture.md`; sequência em `docs/features/core-server.md`.
 - Acceptance criteria:
-  - [ ] Entidades e estados implementados.
-  - [ ] Decisão única e idempotente.
-  - [ ] Expiração fail-closed.
-  - [ ] Testes de concorrência e transições.
-- Next steps: decompor em tarefas menores antes de implementar.
-- Notes: não criar abstrações genéricas sem necessidade concreta.
+  - [x] Entidades e estados implementados.
+  - [x] Decisão única e idempotente.
+  - [x] Expiração fail-closed.
+  - [x] Testes de concorrência e transições.
+- Minor tasks:
+  - [x] TASK-002.1: Bootstrap do backend com Python 3.13.5, `uv`, `pyproject.toml` e pytest.
+  - [x] TASK-002.2: Entidades, enums e invariantes de agentes, sessões e eventos.
+  - [x] TASK-002.3: Ciclo de aprovação com decisão única, idempotência, cancelamento e expiração fail-closed.
+  - [x] TASK-002.4: Estado de entrega separado da decisão.
+  - [x] TASK-002.5: Testes de transições, concorrência, UTC e documentação.
+- Next steps: concluída. Aguardar aprovação para iniciar TASK-003, precedida de ADR sobre a estratégia de acesso ao SQLite.
+- Notes: evidência: `uv run pytest` em `backend/` → **29 passed**. Arquivos: `backend/pyproject.toml`, `backend/README.md`, `backend/src/agent_monitor/domain/**`, `backend/tests/**`, `CODE_INDEX.md`, `CONTEXT.md`. O lock em memória do agregado protege a instância única; a atomicidade transacional final será responsabilidade da persistência (TASK-003).
 
 ### TASK-003: Implementar persistência SQLite
 - Feature: [Core Server](docs/features/core-server.md)
 - Status: pending
-- Context: domínio e contratos definidos.
+- Context: domínio e contratos definidos; TASK-002 concluída.
 - Problem solved: preservar sessões, eventos e decisões.
-- Architecture design: consultar ADR de persistência.
+- Architecture design: consultar ADR-0002; a estratégia de acesso (sqlite3 direto x SQLAlchemy x outra) ainda exige decisão documentada.
 - Acceptance criteria:
   - [ ] Migrações/estrutura reproduzíveis.
   - [ ] Foreign keys e transações habilitadas.
   - [ ] Testes de repositório.
   - [ ] Recuperação segura após reinício.
-- Next steps: detalhar tarefas após TASK-002.
-- Notes: nenhuma dependência de banco externo.
+- Next steps: propor ADR de acesso ao SQLite e obter aprovação; depois decompor em tarefas menores.
+- Notes: nenhuma dependência de banco externo; a decisão de ORM/migração não pode ser implícita (ADR-0002).
 
 ### TASK-004: Implementar API REST e WebSocket
 - Feature: [Core Server](docs/features/core-server.md)

@@ -1,6 +1,6 @@
 # Architecture — Agent Monitor
 
-- **Status:** Baseline proposta/aprovada para o MVP; decisões novas exigem ADR.
+- **Status:** Aceita para o MVP; decisões novas exigem ADR.
 - **Style:** Modular monolith.
 - **Principle:** o domínio não depende de frameworks, banco ou protocolos de agentes.
 

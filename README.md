@@ -47,6 +47,18 @@ Claude Code, OpenAI Codex, Gemini CLI, Cursor e GitHub Copilot. A disponibilidad
 3. Verifique os ADRs em `docs/decisions/`.
 4. Execute a primeira tarefa pendente autorizada em `CONTEXT.md`.
 
+## Desenvolvimento
+
+### Backend
+
+Requisitos: Python 3.13 e `uv`.
+
+```powershell
+cd backend
+uv sync --dev
+uv run pytest
+```
+
 ## Documentação
 
 - `requirements.md`: requisitos funcionais e não funcionais.
