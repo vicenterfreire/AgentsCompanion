@@ -30,7 +30,7 @@ Adopt **GitHub Actions** as the CI provider and add a single backend workflow at
 - The job name `Backend tests` becomes part of the branch-protection contract; renaming it requires updating the protection rule.
 - CI runs on Linux only in this phase. Windows-specific behavior is still validated locally on the target Windows 11 environment.
 - Workflow changes are themselves reviewed through pull requests, because `main` requires a PR.
-- Public repositories receive GitHub-hosted Actions minutes without charge for standard runners.
+- The workflow uses GitHub Free standard runners. Public repositories have no Actions minute charge for standard runners; larger runners are never free and must not be introduced without a new ADR (ADR-0009).
 - No secrets are required for the test job.
 
 ## Alternatives Considered

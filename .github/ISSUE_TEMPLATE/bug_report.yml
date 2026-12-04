@@ -1,0 +1,55 @@
+name: Bug report
+description: Reporte um problema reproduzível
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por reportar. Descreva o problema com o máximo de detalhes reproduzíveis e remova segredos antes de enviar.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Descrição
+      description: O que aconteceu e qual era o comportamento esperado?
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Passos para reproduzir
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Ambiente
+      description: Sistema operacional, versões relevantes e branch/commit.
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs ou evidências
+      description: Remova segredos, tokens e dados pessoais antes de colar.
+      render: shell
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmações
+      options:
+        - label: Removi segredos, tokens e dados pessoais.
+          required: true
+        - label: Verifiquei se já existe uma issue semelhante.
+          required: true
