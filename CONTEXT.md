@@ -4,9 +4,9 @@ Este arquivo é a fonte de verdade para o estado do trabalho. Atualize-o em cada
 
 ## Estado atual
 
-- **Project status:** domínio implementado; CI e governança em preparação; API, persistência, adaptadores e cliente pendentes
-- **Current phase:** Phase 0 — Infraestrutura e governança (foco atual); Phase 1 aguarda a conclusão da TASK-010
-- **Current task:** TASK-010 — CI no GitHub Actions e status check obrigatório
+- **Project status:** domínio implementado; CI ativa com check obrigatório; API, persistência, adaptadores e cliente pendentes
+- **Current phase:** Phase 0 — Infraestrutura e governança (escopo atual concluído); Phase 1 aguarda a TASK-003
+- **Current task:** nenhuma; TASK-010 concluída, aguardando revisão do usuário antes de retomar as implementações
 - **Last updated:** 2026-12-04
 - **Important:** não iniciar implementação de feature enquanto os documentos/ADRs necessários não estiverem aceitos.
 
@@ -203,18 +203,18 @@ Este arquivo é a fonte de verdade para o estado do trabalho. Atualize-o em cada
 
 ### TASK-010: Configurar CI e status check obrigatório
 - Feature: [Continuous Integration](docs/features/continuous-integration.md)
-- Status: in-progress
+- Status: done
 - Context: repositório público no GitHub; `main` com PR obrigatório; backend testado com `uv` e `pytest`; ADR-0008 aceito; `gh` autenticado com permissão de admin.
 - Problem solved: impedir merge de mudanças que quebrem os testes, com evidência objetiva e reproduzível.
 - Architecture design: GitHub Actions em `.github/workflows/backend-ci.yml`; job `Backend tests`; detalhes em ADR-0008 e no feature doc.
 - Acceptance criteria:
-  - [ ] Workflow executa em pull request e push para `main`.
-  - [ ] Dependências vêm de `uv.lock` e lock desatualizado falha.
-  - [ ] `uv run pytest` passa no CI.
-  - [ ] Check `Backend tests` é obrigatório na `main`.
-  - [ ] Documentação atualizada.
-- Next steps: abrir PR, validar o check e aplicar `required_status_checks` na proteção da `main`.
-- Notes: runner Linux; Windows continua validado localmente; admin pode contornar a proteção até revisão futura; renomear o job exige atualizar a regra de proteção.
+  - [x] Workflow executa em pull request e push para `main`.
+  - [x] Dependências vêm de `uv.lock` e lock desatualizado falha.
+  - [x] `uv run pytest` passa no CI.
+  - [x] Check `Backend tests` é obrigatório na `main`.
+  - [x] Documentação atualizada.
+- Next steps: concluída. Aguardar revisão do usuário; a próxima implementação continua sendo a TASK-003, precedida de ADR do SQLite.
+- Notes: evidências — PR #1 mergeado em `b4fd198`; run `47426248659` (PR) e `47426372827` (push em `main`) com sucesso; probe PR #2 (run `47426505252`) falhou e ficou `mergeStateStatus=BLOCKED`, fechado sem merge. Proteção da `main`: PR obrigatório, check `Backend tests` obrigatório com `strict=true`, sem force-push/exclusão, conversas resolvidas; `enforce_admins=false` permite bypass de admin. Runner Linux; Windows continua validado localmente; renomear o job exige atualizar a regra de proteção.
 
 ## Handoff
 

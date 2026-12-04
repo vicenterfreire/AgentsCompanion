@@ -2,7 +2,7 @@
 
 Atualize este arquivo sempre que adicionar, mover, renomear ou remover arquivos de código. Consulte-o antes de pesquisar o código.
 
-> **Status após TASK-010 (2026-12-04):** domínio implementado e coberto por testes; CI do backend em configuração; API, persistência, adaptadores e cliente ainda não existem. Linhas marcadas como "Planejado" não devem ser tratadas como código existente.
+> **Status após TASK-010 (2026-12-04):** domínio implementado e coberto por testes; CI do backend ativa com check obrigatório; API, persistência, adaptadores e cliente ainda não existem. Linhas marcadas como "Planejado" não devem ser tratadas como código existente.
 
 ## Backend implementado
 

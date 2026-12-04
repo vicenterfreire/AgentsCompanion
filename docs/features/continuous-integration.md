@@ -1,6 +1,6 @@
 # Feature: Continuous Integration
 
-- **Status:** in progress (TASK-010)
+- **Status:** done (TASK-010)
 
 ## 1. Overview
 
@@ -49,13 +49,13 @@ Manual test execution depends on the developer remembering to run it, and it pro
 
 ## 6. Acceptance criteria
 
-- [ ] The workflow runs on pull requests to `main` and on pushes to `main`.
-- [ ] The job installs dependencies from `uv.lock` and fails if the lockfile is stale.
-- [ ] The job runs `uv run pytest` and passes.
-- [ ] The check is named `Backend tests` and is required on `main`.
-- [ ] A pull request with a failing test cannot be merged without admin bypass.
-- [ ] Permissions are read-only and checkout does not persist credentials.
-- [ ] Documentation reflects the pipeline and the required check.
+- [x] The workflow runs on pull requests to `main` and on pushes to `main`.
+- [x] The job installs dependencies from `uv.lock` and fails if the lockfile is stale.
+- [x] The job runs `uv run pytest` and passes.
+- [x] The check is named `Backend tests` and is required on `main`.
+- [x] A pull request with a failing test cannot be merged without admin bypass.
+- [x] Permissions are read-only and checkout does not persist credentials.
+- [x] Documentation reflects the pipeline and the required check.
 
 ## 7. Mermaid diagrams
 
