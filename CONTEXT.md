@@ -4,9 +4,9 @@ Este arquivo é a fonte de verdade para o estado do trabalho. Atualize-o em cada
 
 ## Estado atual
 
-- **Project status:** domínio implementado; CI ativa; governança do repositório em configuração; API, persistência, adaptadores e cliente pendentes
-- **Current phase:** Phase 0 — Infraestrutura e governança (TASK-011 em andamento); Phase 1 aguarda a TASK-003
-- **Current task:** TASK-011 — templates, Dependabot e política de custo zero
+- **Project status:** domínio implementado; CI e governança ativas com custo zero; API, persistência, adaptadores e cliente pendentes
+- **Current phase:** Phase 0 — Infraestrutura e governança (escopo atual concluído); Phase 1 aguarda a TASK-003
+- **Current task:** nenhuma; TASK-011 concluída, aguardando revisão do usuário antes de retomar a TASK-003
 - **Last updated:** 2026-12-04
 - **Important:** não iniciar implementação de feature enquanto os documentos/ADRs necessários não estiverem aceitos.
 
@@ -220,19 +220,19 @@ Este arquivo é a fonte de verdade para o estado do trabalho. Atualize-o em cada
 
 ### TASK-011: Governança do repositório e política de custo zero
 - Feature: [Repository Governance](docs/features/repository-governance.md)
-- Status: in-progress
+- Status: done
 - Context: CI ativa; repositório público no GitHub Free; `gh` com permissão de admin; ADR-0009 aceito; usuário exige custo zero.
 - Problem solved: padronizar contribuições, automatizar dependências e impedir custos involuntários de infraestrutura.
 - Architecture design: templates em `.github/`, Dependabot semanal e política agnóstica de linguagem na seção 11 do `RECIPE.md`; detalhes no feature doc e na ADR-0009.
 - Acceptance criteria:
-  - [ ] PR template e issue forms criados.
-  - [ ] Dependabot para GitHub Actions e `uv` configurado.
-  - [ ] Alertas e atualizações de segurança do Dependabot habilitados, ou limitação documentada.
-  - [ ] Política de custo zero documentada de forma agnóstica no `RECIPE.md`.
-  - [ ] ADR-0009 e feature doc aceitos.
-  - [ ] YAML validado e CI verde.
-- Next steps: validar YAML, abrir PR, habilitar configurações via API e mergear com CI verde.
-- Notes: nenhum runner pago, ação paga ou app pago será adicionado. O check GitGuardian não é obrigatório e não deve ser tratado como dependência do projeto.
+  - [x] PR template e issue forms criados.
+  - [x] Dependabot para GitHub Actions e `uv` configurado.
+  - [x] Alertas e atualizações de segurança do Dependabot habilitados, ou limitação documentada.
+  - [x] Política de custo zero documentada de forma agnóstica no `RECIPE.md`.
+  - [x] ADR-0009 e feature doc aceitos.
+  - [x] YAML validado e CI verde.
+- Next steps: concluída. Aguardar revisão do usuário; a próxima implementação continua sendo a TASK-003, precedida de ADR do SQLite.
+- Notes: evidências — PR #4 mergeado em `39cad77` com run `47427917214` (`Backend tests` verde); YAML de 5 arquivos validado; 29 testes locais; links Markdown locais resolvem; alertas de vulnerabilidade (HTTP 204) e correções automáticas (`enabled=true`) habilitados; labels `dependencies`, `github-actions`, `python` e `infrastructure` criados. Nenhum runner pago, ação paga, app pago ou plano pago foi adicionado. O check GitGuardian não é obrigatório e não deve ser tratado como dependência do projeto.
 
 ## Handoff
 
