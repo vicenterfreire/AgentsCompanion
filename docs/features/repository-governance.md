@@ -1,6 +1,6 @@
 # Feature: Repository Governance
 
-- **Status:** in progress (TASK-011)
+- **Status:** done (TASK-011)
 
 ## 1. Overview
 
@@ -50,15 +50,15 @@ Contributors get a consistent checklist for changes and reports, dependencies ar
 
 ## 6. Acceptance criteria
 
-- [ ] `.github/pull_request_template.md` exists and includes the zero-cost and secrets checks.
-- [ ] Issue forms exist for bugs and feature requests, with required fields.
-- [ ] `.github/dependabot.yml` targets `github-actions` and `uv`, weekly, with grouped minor/patch updates.
-- [ ] Dependabot alerts and automated security fixes are enabled, or the limitation is documented.
-- [ ] `SECURITY.md` explains how to report vulnerabilities privately.
-- [ ] `RECIPE.md` contains a language-agnostic zero-cost policy.
-- [ ] All YAML files parse successfully.
-- [ ] CI passes and the pull request is merged.
-- [ ] Documentation and task registry are updated.
+- [x] `.github/pull_request_template.md` exists and includes the zero-cost and secrets checks.
+- [x] Issue forms exist for bugs and feature requests, with required fields.
+- [x] `.github/dependabot.yml` targets `github-actions` and `uv`, weekly, with grouped minor/patch updates.
+- [x] Dependabot alerts and automated security fixes are enabled, or the limitation is documented.
+- [x] `SECURITY.md` explains how to report vulnerabilities privately.
+- [x] `RECIPE.md` contains a language-agnostic zero-cost policy.
+- [x] All YAML files parse successfully.
+- [x] CI passes and the pull request is merged.
+- [x] Documentation and task registry are updated.
 
 ## 7. Mermaid diagrams
 
