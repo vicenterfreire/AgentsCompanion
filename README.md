@@ -1,5 +1,7 @@
 # Agent Monitor
 
+[![Backend CI](https://github.com/vicenterfreire/AgentsCompanion/actions/workflows/backend-ci.yml/badge.svg?branch=main)](https://github.com/vicenterfreire/AgentsCompanion/actions/workflows/backend-ci.yml)
+
 Local AI Agent Monitoring & Approval Gateway.
 
 O Agent Monitor centraliza o estado conhecido de sessões de agentes de IA e encaminha solicitações de autorização para um cliente web na mesma rede Wi-Fi. O aplicativo Android é previsto para depois do MVP, reutilizando o cliente Flutter.
@@ -59,6 +61,17 @@ uv sync --dev
 uv run pytest
 ```
 
+### Integração contínua
+
+O workflow `.github/workflows/backend-ci.yml` executa em pull requests para `main` e em pushes para `main`:
+
+```text
+uv sync --locked --dev
+uv run pytest
+```
+
+O check `Backend tests` é obrigatório na `main`. Consulte `docs/decisions/ADR-0008-github-actions-ci.md`.
+
 ## Documentação
 
 - `requirements.md`: requisitos funcionais e não funcionais.
@@ -68,7 +81,7 @@ uv run pytest
 - `docs/architecture.md`: visão arquitetural.
 - `docs/api-contract.md`: contrato inicial da API.
 - `docs/security.md`: requisitos de segurança.
-- `docs/features/`: especificações de funcionalidades (cliente web MVP e Android pós-MVP).
+- `docs/features/`: especificações de funcionalidades (core server, CI, cliente web MVP e Android pós-MVP).
 - `docs/integrations/`: avaliação e contrato das integrações.
 - `docs/decisions/`: decisões arquiteturais.
 
