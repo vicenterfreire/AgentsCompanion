@@ -1,6 +1,7 @@
 # API Contract — v1
 
 - **Status:** Initial contract; refine through implementation and tests.
+- **MVP client:** Flutter Web (ADR-0007); Android is post-MVP.
 - **Base path:** `/api/v1`
 - **Transport:** HTTP JSON; WebSocket for server events.
 - **Authentication:** required for all endpoints except a narrowly scoped pairing bootstrap endpoint, if approved in the security design.

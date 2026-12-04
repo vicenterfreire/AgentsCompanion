@@ -4,9 +4,9 @@ Este arquivo é a fonte de verdade para o estado do trabalho. Atualize-o em cada
 
 ## Estado atual
 
-- **Project status:** planning — ambiente inspecionado; nenhum código de feature implementado
-- **Current phase:** Phase 0 — Bootstrap e validação
-- **Current task:** nenhuma; TASK-001 concluída, aguardando aprovação para iniciar TASK-002
+- **Project status:** domínio implementado; API, persistência, adaptadores e cliente ainda pendentes
+- **Current phase:** Phase 1 — Backend Core (domínio concluído)
+- **Current task:** nenhuma; TASK-002 concluída, aguardando aprovação para iniciar TASK-003
 - **Last updated:** 2026-12-04
 - **Important:** não iniciar implementação de feature enquanto os documentos/ADRs necessários não estiverem aceitos.
 
@@ -36,24 +36,29 @@ Este arquivo é a fonte de verdade para o estado do trabalho. Atualize-o em cada
 
 1. **Git não inicializado.** O fluxo obrigatório do `RECIPE.md` (branch por tarefa, commits semânticos) não pode começar sem inicializar o repositório e definir a branch principal. Nenhum commit foi criado nesta tarefa.
 2. **Python 3.14 é o interpretador padrão.** Há risco de incompatibilidade de dependências do ecossistema FastAPI/testes. O Python 3.13.5 também está instalado e é a opção mais conservadora; a escolha precisa ser registrada antes de criar o ambiente virtual.
-3. **Toolchain Android incompleto no SDK usado pelo Flutter.** `flutter doctor` reporta cmdline-tools ausente, licenças desconhecidas, nenhum emulador/dispositivo e nenhum system image. O SDK alternativo em `C:\Android` tem cmdline-tools, mas não está sendo usado pelo Flutter. É necessário alinhar `ANDROID_HOME`/caminho do SDK, aceitar licenças e criar/disponibilizar um dispositivo.
-4. **Android e iOS no mesmo MVP, mas build iOS exige macOS.** O `requirements.md` cita Android/iOS; neste ambiente Windows só é possível compilar/testar Android (ou web). É preciso decidir se a validação mobile do MVP será somente Android ou se haverá ambiente macOS.
-5. **Firewall/rede.** O perfil Wi-Fi está como `Public`, o que tende a bloquear conexões de entrada. O requisito de firewall do `docs/security.md` precisa ser detalhado e validado antes do teste com celular.
+3. **Toolchain Android incompleto no SDK usado pelo Flutter.** `flutter doctor` reporta cmdline-tools ausente, licenças desconhecidas, nenhum emulador/dispositivo e nenhum system image. O SDK alternativo em `C:\Android` tem cmdline-tools, mas não está sendo usado pelo Flutter. Deixou de bloquear o MVP após ADR-0007; é pré-requisito da TASK-009.
+4. **Android e iOS no mesmo MVP, mas build iOS exige macOS.** Resolvido por ADR-0007: o MVP usa Flutter Web; Android fica para a Fase 6 (pós-MVP) e iOS não está no roadmap inicial.
+5. **Firewall/rede.** O perfil Wi-Fi está como `Public`, o que tende a bloquear conexões de entrada. O requisito de firewall do `docs/security.md` precisa ser detalhado e validado antes do teste com o cliente web em outro dispositivo da rede.
 6. **Contrato da API incompleto para o MVP.** Faltam endpoints/contratos de pareamento e revogação de dispositivo, histórico/auditoria de decisões, evento de mudança de estado de entrega (`delivery_*`) e mecanismo de reconciliação de pendências após reinício. Resolver antes da TASK-004.
 7. **Estratégia de acesso ao SQLite não decidida.** O ADR-0002 exige avaliar ORM/migração antes de adotar. É necessário ADR ou decisão documentada antes da TASK-003.
-8. **Ambiguidade de status em `docs/architecture.md`.** O texto "Baseline proposta/aprovada" não é inequívoco; os ADRs estão como `Accepted`. Recomenda-se fixar o status como aceito/atual em tarefa documental futura.
+8. **Status da arquitetura.** Resolvido: `docs/architecture.md` agora declara status "Aceita para o MVP" e remete decisões novas a ADR.
 9. **Health check e autenticação.** O contrato diz que autenticação é obrigatória em todos os endpoints, exceto pareamento; `/health` não tem exceção explícita. Definir se health será autenticado ou isento.
 10. **Integrações ainda são pesquisa.** Nenhuma CLI de agente está instalada e nenhum contrato foi validado; não há suporte a aprovação comprovado. Isso está alinhado com o planejado, mas a TASK-005 depende de instalar/fixar uma versão do Claude Code.
-11. **Sem código, testes ou arquivos de dependência.** O repositório contém apenas 25 arquivos Markdown. A estrutura em `CODE_INDEX.md` é planejada, não implementada.
-12. **Espaço em disco baixo para Android.** ~11,6 GB livres podem ser insuficientes para SDK, emulador e builds; monitorar antes da fase mobile.
+11. **Sem código, testes ou arquivos de dependência.** No momento da inspeção (TASK-001), o repositório continha apenas 25 arquivos Markdown. A estrutura em `CODE_INDEX.md` é planejada, não implementada.
+12. **Espaço em disco baixo para Android.** ~11,6 GB livres podem ser insuficientes para SDK, emulador e builds; monitorar antes da Fase 6 (Android).
 
-## Decisões que precisam de aprovação antes da implementação
+## Decisões aprovadas (2026-12-04)
 
-- Inicializar o repositório Git, definir branch principal e estratégia de branches.
-- Escolher Python 3.13 ou 3.14 como base do backend.
-- Escolher gerenciador de dependências/ambiente (`uv` x `venv` + pip).
+- Git inicializado; baseline em `chore/bootstrap-baseline` e ponteiro `main` criado sem commit direto na branch principal.
+- Backend em Python 3.13.5.
+- Ambiente e dependências gerenciados com `uv`.
+- Cliente web Flutter como MVP, antes do aplicativo Android (ADR-0007).
+- Decomposição da TASK-002 aprovada.
+
+## Decisões que ainda precisam de aprovação
+
 - Definir a estratégia de persistência SQLite (sqlite3 direto x SQLAlchemy x outra) via ADR.
-- Confirmar escopo mobile inicial: Android apenas ou Android + iOS com ambiente macOS.
+- Decidir autenticação e armazenamento de token no navegador antes da TASK-006 (ADR-0007).
 - Resolver lacunas do contrato de API/pareamento antes da TASK-004.
 
 ## Tasks
@@ -76,31 +81,37 @@ Este arquivo é a fonte de verdade para o estado do trabalho. Atualize-o em cada
 
 ### TASK-002: Implementar domínio e testes do ciclo de aprovação
 - Feature: [Core Server](docs/features/core-server.md)
-- Status: pending
-- Context: iniciar somente após TASK-001 e confirmação dos ADRs relevantes.
+- Status: done
+- Context: TASK-001 concluída; ADR-0001, ADR-0004 e ADR-0005 aceitos; Python 3.13.5 e `uv` aprovados.
 - Problem solved: estabelecer regras de negócio confiáveis e independentes de FastAPI/SQLite.
 - Architecture design: domínio e casos de uso descritos em `docs/architecture.md`; sequência em `docs/features/core-server.md`.
 - Acceptance criteria:
-  - [ ] Entidades e estados implementados.
-  - [ ] Decisão única e idempotente.
-  - [ ] Expiração fail-closed.
-  - [ ] Testes de concorrência e transições.
-- Next steps: decompor em tarefas menores antes de implementar.
-- Notes: não criar abstrações genéricas sem necessidade concreta.
+  - [x] Entidades e estados implementados.
+  - [x] Decisão única e idempotente.
+  - [x] Expiração fail-closed.
+  - [x] Testes de concorrência e transições.
+- Minor tasks:
+  - [x] TASK-002.1: Bootstrap do backend com Python 3.13.5, `uv`, `pyproject.toml` e pytest.
+  - [x] TASK-002.2: Entidades, enums e invariantes de agentes, sessões e eventos.
+  - [x] TASK-002.3: Ciclo de aprovação com decisão única, idempotência, cancelamento e expiração fail-closed.
+  - [x] TASK-002.4: Estado de entrega separado da decisão.
+  - [x] TASK-002.5: Testes de transições, concorrência, UTC e documentação.
+- Next steps: concluída. Aguardar aprovação para iniciar TASK-003, precedida de ADR sobre a estratégia de acesso ao SQLite.
+- Notes: evidência: `uv run pytest` em `backend/` → **29 passed**. Arquivos: `backend/pyproject.toml`, `backend/README.md`, `backend/src/agent_monitor/domain/**`, `backend/tests/**`, `CODE_INDEX.md`, `CONTEXT.md`. O lock em memória do agregado protege a instância única; a atomicidade transacional final será responsabilidade da persistência (TASK-003).
 
 ### TASK-003: Implementar persistência SQLite
 - Feature: [Core Server](docs/features/core-server.md)
 - Status: pending
-- Context: domínio e contratos definidos.
+- Context: domínio e contratos definidos; TASK-002 concluída.
 - Problem solved: preservar sessões, eventos e decisões.
-- Architecture design: consultar ADR de persistência.
+- Architecture design: consultar ADR-0002; a estratégia de acesso (sqlite3 direto x SQLAlchemy x outra) ainda exige decisão documentada.
 - Acceptance criteria:
   - [ ] Migrações/estrutura reproduzíveis.
   - [ ] Foreign keys e transações habilitadas.
   - [ ] Testes de repositório.
   - [ ] Recuperação segura após reinício.
-- Next steps: detalhar tarefas após TASK-002.
-- Notes: nenhuma dependência de banco externo.
+- Next steps: propor ADR de acesso ao SQLite e obter aprovação; depois decompor em tarefas menores.
+- Notes: nenhuma dependência de banco externo; a decisão de ORM/migração não pode ser implícita (ADR-0002).
 
 ### TASK-004: Implementar API REST e WebSocket
 - Feature: [Core Server](docs/features/core-server.md)
@@ -132,20 +143,21 @@ Este arquivo é a fonte de verdade para o estado do trabalho. Atualize-o em cada
 - Next steps: validar documentação oficial e construir prova de conceito.
 - Notes: não alegar suporte antes dos testes.
 
-### TASK-006: Implementar aplicativo Flutter
-- Feature: [Mobile Client](docs/features/mobile-client.md)
+### TASK-006: Implementar cliente web Flutter (MVP)
+- Feature: [Web Client](docs/features/web-client.md)
 - Status: pending
-- Context: API e WebSocket estáveis.
-- Problem solved: permitir monitoramento e decisões pelo celular.
-- Architecture design: cliente REST + WebSocket; detalhes em feature doc.
+- Context: API e WebSocket estáveis; ADR-0007 aceito.
+- Problem solved: permitir monitoramento e decisões pelo navegador antes de implementar o aplicativo Android.
+- Architecture design: Flutter Web; cliente REST + WebSocket; detalhes em feature doc.
 - Acceptance criteria:
-  - [ ] Pareamento seguro.
+  - [ ] Pareamento seguro adaptado ao navegador.
   - [ ] Dashboard e sessões.
   - [ ] Aprovações com estados claros.
   - [ ] Reconexão e sincronização.
   - [ ] Dados desatualizados identificados.
-- Next steps: decompor em tarefas menores após API.
-- Notes: push externo fora do MVP.
+  - [ ] Build Flutter Web executa localmente no Edge.
+- Next steps: decompor em tarefas menores após API e decisão de autenticação/token no navegador.
+- Notes: push externo fora do MVP; Android é pós-MVP (TASK-009).
 
 ### TASK-007: Investigar e integrar Codex
 - Feature: [Agent Integrations](docs/features/agent-integrations.md)
@@ -172,6 +184,20 @@ Este arquivo é a fonte de verdade para o estado do trabalho. Atualize-o em cada
   - [ ] Resultado documentado como supported, monitoring-only ou unsupported.
 - Next steps: pesquisar documentação oficial e construir provas de conceito individuais.
 - Notes: não generalizar capacidade de CLI para IDE ou extensão.
+
+### TASK-009: Implementar aplicativo Android (pós-MVP)
+- Feature: [Mobile Client](docs/features/mobile-client.md)
+- Status: pending
+- Context: cliente web MVP validado; toolchain Android completo; ADR-0007 aceito.
+- Problem solved: oferecer o mesmo monitoramento e aprovação em um aplicativo Android.
+- Architecture design: reutilizar o cliente Flutter do MVP, adicionando o alvo Android e armazenamento seguro de token.
+- Acceptance criteria:
+  - [ ] Toolchain Android validado (cmdline-tools, licenças, emulador ou dispositivo).
+  - [ ] Pareamento e token em armazenamento seguro da plataforma.
+  - [ ] Dashboard, sessões e aprovações.
+  - [ ] Reconexão e sincronização.
+- Next steps: iniciar somente após estabilização do MVP web.
+- Notes: não iniciar antes da Fase 6; push externo fora do MVP.
 
 ## Handoff
 

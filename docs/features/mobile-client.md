@@ -1,8 +1,10 @@
-# Feature: Mobile Client
+# Feature: Mobile Client (post-MVP)
+
+- **Status:** post-MVP. The MVP uses the Flutter Web client defined in [web-client.md](web-client.md) and ADR-0007.
 
 ## 1. Overview
 
-Build a Flutter application that pairs with one local Agent Monitor server and displays sessions, activity and pending approvals.
+Build a Flutter Android application that pairs with one local Agent Monitor server and displays sessions, activity and pending approvals. This feature is planned after the web-first MVP and reuses the same Flutter client codebase where practical.
 
 ## 2. User value / problem solved
 

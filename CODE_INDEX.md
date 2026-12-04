@@ -2,22 +2,36 @@
 
 Atualize este arquivo sempre que adicionar, mover, renomear ou remover arquivos de código. Consulte-o antes de pesquisar o código.
 
-> **Status após TASK-001 (2026-12-04):** nenhum código-fonte, teste ou arquivo de dependência foi criado. Todas as linhas abaixo são estrutura planejada. Não trate um caminho como existente sem verificar o repositório.
+> **Status após TASK-002 (2026-12-04):** domínio implementado e coberto por testes; API, persistência, adaptadores e cliente ainda não existem. Linhas marcadas como "Planejado" não devem ser tratadas como código existente.
+
+## Backend implementado
 
 | Module | Path | Purpose | Key symbols | Status |
 |---|---|---|---|---|
-| Backend entrypoint | `backend/src/agent_monitor/main.py` | Inicialização da aplicação | A definir | Planejado |
-| Domain agents | `backend/src/agent_monitor/domain/agents/` | Entidades e regras de agentes | A definir | Planejado |
-| Domain sessions | `backend/src/agent_monitor/domain/sessions/` | Sessões e estados | A definir | Planejado |
-| Domain approvals | `backend/src/agent_monitor/domain/approvals/` | Ciclo de aprovação | A definir | Planejado |
-| Domain events | `backend/src/agent_monitor/domain/events/` | Eventos de domínio | A definir | Planejado |
-| Application | `backend/src/agent_monitor/application/` | Casos de uso | A definir | Planejado |
-| Infrastructure | `backend/src/agent_monitor/infrastructure/` | Persistência e adaptadores | A definir | Planejado |
-| API | `backend/src/agent_monitor/api/` | REST e WebSocket | A definir | Planejado |
-| Mobile | `mobile/lib/` | Aplicativo Flutter | A definir | Planejado |
-| Tests | `backend/tests/`, `mobile/test/` | Testes automatizados | A definir | Planejado |
+| Backend package | `backend/src/agent_monitor/__init__.py` | Versão do pacote | `__version__` | Implementado |
+| Domain errors | `backend/src/agent_monitor/domain/errors.py` | Exceções de regras de negócio | `DomainError`, `InvalidStateTransition`, `InvalidApprovalRequest`, `ApprovalExpired`, `ConflictingDecision` | Implementado |
+| Domain UTC | `backend/src/agent_monitor/domain/utc.py` | Normalização e relógio UTC | `require_utc()`, `utc_now()` | Implementado |
+| Domain agents | `backend/src/agent_monitor/domain/agents/models.py` | Agentes e capacidades | `Agent`, `AgentKind`, `AgentCapabilities` | Implementado |
+| Domain sessions | `backend/src/agent_monitor/domain/sessions/models.py` | Sessões e transições de estado | `Session`, `SessionStatus` | Implementado |
+| Domain events | `backend/src/agent_monitor/domain/events/models.py` | Eventos imutáveis de domínio | `DomainEvent`, `EventType` | Implementado |
+| Domain approvals | `backend/src/agent_monitor/domain/approvals/models.py` | Ciclo de aprovação fail-closed | `Approval`, `ApprovalStatus`, `Decision`, `DeliveryStatus` | Implementado |
+| Backend config | `backend/pyproject.toml` | Projeto Python 3.13 + uv + pytest | — | Implementado |
+| Backend docs | `backend/README.md` | Comandos de setup e testes | — | Implementado |
+| Approval tests | `backend/tests/test_approval_lifecycle.py` | Transições, idempotência, expiração e entrega | 18 testes | Implementado |
+| Concurrency tests | `backend/tests/test_approval_concurrency.py` | Decisões concorrentes e idempotência | 2 testes | Implementado |
+| Session tests | `backend/tests/test_sessions.py` | Transições de sessão | 5 testes | Implementado |
+| Agent/event tests | `backend/tests/test_agents_events.py` | Invariantes de agentes e eventos | 4 testes | Implementado |
+| Test fixtures | `backend/tests/conftest.py` | Fixtures compartilhadas | `t0`, `approval_factory` | Implementado |
 
-Nenhum caminho acima deve ser considerado implementado até existir no repositório.
+## Planejado
+
+| Module | Path | Purpose | Key symbols | Status |
+|---|---|---|---|---|
+| Application | `backend/src/agent_monitor/application/` | Casos de uso e orquestração | A definir | Planejado |
+| Infrastructure | `backend/src/agent_monitor/infrastructure/` | Persistência SQLite e implementações técnicas | A definir | Planejado |
+| API | `backend/src/agent_monitor/api/` | REST e WebSocket | A definir | Planejado |
+| Client | `client/lib/` | Cliente Flutter Web (MVP); alvo Android pós-MVP | A definir | Planejado |
+| Client tests | `client/test/` | Testes do cliente Flutter | A definir | Planejado |
 
 ## Documentação de apoio (não é código)
 
@@ -31,6 +45,6 @@ Nenhum caminho acima deve ser considerado implementado até existir no repositó
 | Arquitetura | `docs/architecture.md` | Componentes, dependências e fluxo de aprovação. |
 | Contrato da API | `docs/api-contract.md` | Endpoints REST, WebSocket e semântica de erros. |
 | Segurança | `docs/security.md` | Modelo de ameaças, pareamento, autenticação e integridade. |
-| Features | `docs/features/` | Especificações de Core Server, integrações e mobile. |
+| Features | `docs/features/` | Core Server, integrações, cliente web MVP e mobile pós-MVP. |
 | Integrações | `docs/integrations/` | Estratégia e pesquisa de cada agente. |
-| ADRs | `docs/decisions/` | Decisões arquiteturais aceitas (0001–0006). |
+| ADRs | `docs/decisions/` | Decisões arquiteturais aceitas (0001–0007). |

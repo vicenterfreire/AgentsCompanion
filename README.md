@@ -2,14 +2,14 @@
 
 Local AI Agent Monitoring & Approval Gateway.
 
-O Agent Monitor centraliza o estado conhecido de sessões de agentes de IA e encaminha solicitações de autorização para um aplicativo mobile na mesma rede Wi-Fi.
+O Agent Monitor centraliza o estado conhecido de sessões de agentes de IA e encaminha solicitações de autorização para um cliente web na mesma rede Wi-Fi. O aplicativo Android é previsto para depois do MVP, reutilizando o cliente Flutter.
 
 ## Objetivos do MVP
 
 - Registrar agentes e sessões.
 - Receber eventos de atividade.
 - Registrar solicitações de autorização.
-- Notificar o aplicativo Flutter em tempo real.
+- Notificar o cliente web em tempo real.
 - Permitir aprovar ou rejeitar solicitações.
 - Devolver a decisão ao mecanismo de integração do agente.
 - Manter histórico persistente.
@@ -29,7 +29,8 @@ O Agent Monitor centraliza o estado conhecido de sessões de agentes de IA e enc
 | Área | Tecnologia |
 |---|---|
 | Backend | Python, FastAPI |
-| Mobile | Flutter |
+| Cliente MVP | Flutter Web |
+| Cliente pós-MVP | Flutter Android |
 | Banco | SQLite |
 | Consultas e decisões | REST |
 | Eventos em tempo real | WebSocket |
@@ -46,6 +47,18 @@ Claude Code, OpenAI Codex, Gemini CLI, Cursor e GitHub Copilot. A disponibilidad
 3. Verifique os ADRs em `docs/decisions/`.
 4. Execute a primeira tarefa pendente autorizada em `CONTEXT.md`.
 
+## Desenvolvimento
+
+### Backend
+
+Requisitos: Python 3.13 e `uv`.
+
+```powershell
+cd backend
+uv sync --dev
+uv run pytest
+```
+
 ## Documentação
 
 - `requirements.md`: requisitos funcionais e não funcionais.
@@ -55,10 +68,10 @@ Claude Code, OpenAI Codex, Gemini CLI, Cursor e GitHub Copilot. A disponibilidad
 - `docs/architecture.md`: visão arquitetural.
 - `docs/api-contract.md`: contrato inicial da API.
 - `docs/security.md`: requisitos de segurança.
-- `docs/features/`: especificações de funcionalidades.
+- `docs/features/`: especificações de funcionalidades (cliente web MVP e Android pós-MVP).
 - `docs/integrations/`: avaliação e contrato das integrações.
 - `docs/decisions/`: decisões arquiteturais.
 
 ## Princípio de segurança
 
-O backend é a fonte de verdade para o estado das solicitações, mas não substitui o mecanismo de autorização do agente. Uma aprovação só é efetiva quando o adaptador consegue entregar a decisão ao agente e confirmar o resultado conforme o protocolo suportado.
+O backend é a fonte de verdade para o estado das solicitações, mas não substitui o mecanismo de autorização do agente. Uma aprovação só é efetiva quando o adaptador consegue entregar a decisão ao agente e confirmar o resultado conforme o protocolo suportado. O cliente web do MVP é uma visão autenticada desse estado, não uma fonte de verdade.
